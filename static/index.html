@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shukimini-Crate — Digital Merch Studio</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="logo-badge">⚡</span>
+      <h1>Shukimini-Crate <small>100% Free Creator Studio</small></h1>
+    </div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-view="studio">🎨 Studio</button>
+      <button class="tab-btn" data-view="gallery">🌐 Gallery</button>
+    </nav>
+    <div class="user-bar" id="userBar">
+      <button class="btn btn-primary" id="openAuthBtn">Create Account / Log In</button>
+    </div>
+  </header>
+
+  <main id="studioView" class="workspace">
+    <aside class="panel tools-panel">
+      <h3>1. Merch Type</h3>
+      <div class="template-grid" id="templateSelector">
+        <button class="tpl-btn active" data-tpl="T-Shirt">👕 Game Tee</button>
+        <button class="tpl-btn" data-tpl="Hoodie">🧥 Cyber Hoodie</button>
+        <button class="tpl-btn" data-tpl="Sticker Pack">🏷️ Sticker Sheet</button>
+        <button class="tpl-btn" data-tpl="PNGTuber Avatar">👾 PNGTuber</button>
+        <button class="tpl-btn" data-tpl="Desktop Clicker">🖱️ Desktop Pet</button>
+      </div>
+
+      <h3>2. Stickers</h3>
+      <div class="sticker-grid" id="stickerPalette">
+        <button class="sticker-btn" data-emoji="👾">👾</button>
+        <button class="sticker-btn" data-emoji="🕹️">🕹️</button>
+        <button class="sticker-btn" data-emoji="⚡">⚡</button>
+        <button class="sticker-btn" data-emoji="🔥">🔥</button>
+        <button class="sticker-btn" data-emoji="💎">💎</button>
+        <button class="sticker-btn" data-emoji="🐱">🐱</button>
+        <button class="sticker-btn" data-emoji="🚀">🚀</button>
+        <button class="sticker-btn" data-emoji="⭐">⭐</button>
+      </div>
+
+      <h3>3. Base Color</h3>
+      <div class="color-swatches">
+        <input type="color" id="baseColorPicker" value="#ffffff" />
+        <span>Template Tint</span>
+      </div>
+    </aside>
+
+    <section class="canvas-stage">
+      <div class="toolbar">
+        <button class="tool-btn active" id="modeSelect">↖️ Select</button>
+        <button class="tool-btn" id="modeDraw">🖌️ Brush</button>
+        <button class="tool-btn" id="addTextBtn">🔤 Add Text</button>
+        <label class="color-label">Ink: <input type="color" id="brushColor" value="#ff4d6d" /></label>
+        <label class="range-label">Size: <input type="range" id="brushSize" min="2" max="30" value="6" /></label>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="merchCanvas" width="460" height="460"></canvas>
+      </div>
+
+      <div class="export-bar">
+        <input type="text" id="merchTitle" maxlength="40" placeholder="Name your creation..." />
+        <button class="btn btn-success" id="downloadPngBtn">⬇️ Download PNG</button>
+        <button class="btn btn-primary" id="publishBtn">🚀 Publish</button>
+      </div>
+    </section>
+
+    <aside class="panel layers-panel">
+      <h3>Layer Controls</h3>
+      <div class="layer-actions">
+        <button class="btn btn-secondary" id="bringForwardBtn">⬆️ Forward</button>
+        <button class="btn btn-secondary" id="sendBackwardBtn">⬇️ Backward</button>
+        <button class="btn btn-danger" id="deleteObjBtn">🗑️ Delete</button>
+        <button class="btn btn-outline" id="clearCanvasBtn">🧹 Clear</button>
+      </div>
+
+      <div class="safety-card">
+        <h4>🛡️ Rules (Ages 10+)</h4>
+        <ul>
+          <li>Zero personal data or PII</li>
+          <li>No real names or socials</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <main id="galleryView" class="gallery-container hidden">
+    <div class="gallery-header">
+      <h2>🌐 Community Showcase</h2>
+      <div class="filter-pills" id="galleryFilters">
+        <button class="pill active" data-cat="All">All</button>
+        <button class="pill" data-cat="T-Shirt">T-Shirts</button>
+        <button class="pill" data-cat="Hoodie">Hoodies</button>
+        <button class="pill" data-cat="Sticker Pack">Stickers</button>
+        <button class="pill" data-cat="PNGTuber Avatar">PNGTubers</button>
+        <button class="pill" data-cat="Desktop Clicker">Desktop Clickers</button>
+      </div>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </main>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close-modal" id="closeAuthBtn">✕</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth="signup">New Account</button>
+        <button class="auth-tab" data-auth="login">Log In</button>
+      </div>
+
+      <form id="signupForm">
+        <p class="privacy-note">🔒 <strong>No email required.</strong> Pick an alias!</p>
+        <label>Username</label>
+        <div class="username-row">
+          <input type="text" id="signupUsername" maxlength="20" required placeholder="PixelCoder42" />
+          <button type="button" class="btn btn-secondary" id="randomUserBtn">🎲</button>
+        </div>
+        <label>Bio (Max 150 chars)</label>
+        <textarea id="signupBio" maxlength="150" rows="2" placeholder="I make digital art!"></textarea>
+        <label>Draw Avatar</label>
+        <div class="avatar-builder">
+          <canvas id="avatarCanvas" width="120" height="120"></canvas>
+          <div class="avatar-tools">
+            <input type="color" id="avatarColor" value="#4c6ef5" />
+            <button type="button" class="btn btn-outline" id="clearAvatarBtn">Clear</button>
+            <button type="button" class="btn btn-secondary" id="stampAvatarBtn">😎</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Create Account</button>
+      </form>
+
+      <div id="secretCodeBox" class="secret-box hidden">
+        <h3>🎉 Save Your Recovery Code!</h3>
+        <p>Write this down to log back in:</p>
+        <div class="code-display" id="generatedCodeText"></div>
+        <button class="btn btn-success full-width" id="doneSignupBtn">Done — Let's Create!</button>
+      </div>
+
+      <form id="loginForm" class="hidden">
+        <label>Username</label>
+        <input type="text" id="loginUsername" required placeholder="Username" />
+        <label>Secret Code</label>
+        <input type="text" id="loginCode" required placeholder="Neon-Sprite-4821" />
+        <button type="submit" class="btn btn-primary full-width">Log In</button>
+      </form>
+
+      <p id="authError" class="error-msg"></p>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
